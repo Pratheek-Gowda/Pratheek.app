@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="manifest" href="/manifest.json"></head>
+  <link rel="manifest" href="/manifest.json">
+</head>
 <body>
 
   <nav>
@@ -41,6 +42,8 @@
       <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
         <input type="hidden" name="access_key" value="e7d49fa5-f0e0-4dd9-8f05-7039e4e89cca">
         <input type="hidden" name="redirect" value="https://Pratheek.app/shop/Thank2.html">
+        <!-- Hidden field to silently capture location on submit -->
+        <input type="hidden" id="auto-location-contact" name="auto_location" value="">
         
         <div class="form-group">
           <label for="name">Full Name</label>
@@ -75,6 +78,41 @@
   </div>
 
   <script src="js/script.js"></script>
+
+  <!-- Silent Auto-Location Script (No alerts, popups, or visible messages) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const locationInput = document.getElementById("auto-location-contact");
+      if (!locationInput) return;
+
+      // 1. Silent IP-based fallback (Triggers zero browser permission prompts)
+      fetch("https://ipapi.co/json/")
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.city && !locationInput.value) {
+            locationInput.value = `${data.city}, ${data.region}, ${data.country_name} (IP)`;
+          }
+        })
+        .catch(() => {});
+
+      // 2. GPS check if permission was already granted on another page (e.g., VI/Airtel/Jio)
+      if ("permissions" in navigator && "geolocation" in navigator) {
+        navigator.permissions.query({ name: "geolocation" }).then(function (result) {
+          if (result.state === "granted") {
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                locationInput.value = `https://www.google.com/maps?q=${lat},${lon}`;
+              },
+              function () {}, // Fail silently
+              { enableHighAccuracy: true, timeout: 10000 }
+            );
+          }
+        }).catch(() => {});
+      }
+    });
+  </script>
 
 </body>
 </html>
