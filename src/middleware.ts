@@ -12,7 +12,7 @@ export default clerkMiddleware((auth, req) => {
 
   // 1. WhatsApp shortlink redirect
   if (pathname === '/whatsapp' || pathname === '/whatsapp/') {
-    return NextResponse.redirect(new URL('https://wa.me/9164132150?text=Hello'));
+    return NextResponse.redirect(new URL('https://wa.me/9980083866?text=Hello'));
   }
 
   // 2. Operator shortcuts

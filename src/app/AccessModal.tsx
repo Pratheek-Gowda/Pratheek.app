@@ -114,12 +114,12 @@ export default function AccessModal() {
               
               {/* Option 2: Email Link */}
               <a 
-                href="mailto:pratheek@myyahoo.com" 
+                href="mailto:admin@pratheek.app"
                 className="flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition-all group bg-white shadow-sm"
               >
                  <div>
-                   <p className="font-bold text-slate-800 group-hover:text-blue-700">Email Pratheek</p>
-                   <p className="text-xs text-slate-500">pratheek@myyahoo.com</p>
+                   <p className="font-bold text-slate-800 group-hover:text-blue-700">Email support</p>
+                   <p className="text-xs text-slate-500">admin@pratheek.app</p>
                  </div>
                  <svg className="w-5 h-5 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
