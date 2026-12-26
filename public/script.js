@@ -591,8 +591,8 @@ function renderUserDashboard() {
                     <h2 class="text-lg font-bold mb-5 flex items-center gap-3 border-b border-white/10 pb-4 relative z-10"><i data-lucide="headset" class="text-cyan-300"></i> Priority Support</h2>
                     <p class="text-sm mb-6 text-gray-300 relative z-10 leading-relaxed font-medium">Dedicated support line for subagent requisitions and technical assistance.</p>
                     <ul class="space-y-4 text-sm relative z-10 font-medium">
-                        <li class="flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/5"><div class="bg-white/10 p-2 rounded-lg"><i data-lucide="mail" class="w-4 h-4 text-blue-300"></i></div> pratheek@myyahoo.com</li>
-                        <li class="flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/5"><div class="bg-white/10 p-2 rounded-lg"><i data-lucide="phone-call" class="w-4 h-4 text-green-300"></i></div> +91 9164132150</li>
+                        <li class="flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/5"><div class="bg-white/10 p-2 rounded-lg"><i data-lucide="mail" class="w-4 h-4 text-blue-300"></i></div> admin@pratheek.app</li>
+                        <li class="flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/5"><div class="bg-white/10 p-2 rounded-lg"><i data-lucide="phone-call" class="w-4 h-4 text-green-300"></i></div> +91 9164132101</li>
                     </ul>
                 </div>
             </div>
